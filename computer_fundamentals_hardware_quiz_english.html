@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Fundamentals & Hardware Quiz (25 MCQs - 20:00)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       CSS Custom Properties & Modern Tech Theme
+       ======================================================================== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-card-elevated: #1e293b;
+      --bg-surface: #0f172a;
+      --border-subtle: #1f2937;
+      --border-default: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #06b6d4;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 18px 35px -12px rgba(0, 0, 0, 0.55);
+      --transition: all 0.2s ease;
+    }
+
+    /* ========================================================================
+       Base Reset & Typography
+       ======================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.12), transparent 36%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    /* ========================================================================
+       Sticky Header & Countdown Timer
+       ======================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      transition: var(--transition);
+    }
+
+    .timer-pill.active {
+      display: inline-flex;
+    }
+
+    .timer-pill.warning {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #fca5a5;
+      animation: timerPulse 1.15s infinite;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ========================================================================
+       Main Layout & Shared Components
+       ======================================================================== */
+    .main-wrapper {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      color: #93c5fd;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-card-elevated);
+      border-color: var(--text-muted);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================================
+       Start Screen
+       ======================================================================== */
+    .start-container {
+      max-width: 780px;
+      margin: 0.75rem auto;
+    }
+
+    .start-title {
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0.85rem 0 0.65rem;
+      line-height: 1.25;
+    }
+
+    .start-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .syllabus-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .syllabus-box h3 {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topic-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .form-field {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .text-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      transition: var(--transition);
+    }
+
+    .text-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* ========================================================================
+       Quiz Screen & Question Palette
+       ======================================================================== */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .quiz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.65rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 4%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.28s ease;
+    }
+
+    .question-heading {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.4rem;
+      line-height: 1.55;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .option-card:hover {
+      background: var(--bg-card-elevated);
+      border-color: #64748b;
+    }
+
+    .option-card.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-card.selected .option-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .palette-panel {
+      padding: 1.35rem;
+    }
+
+    .palette-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .palette-summary {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .q-nav-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .q-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-primary);
+    }
+
+    .q-nav-btn.answered {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .q-nav-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+
+    .palette-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 0.85rem;
+      margin-bottom: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       Results Screen & Topic Breakdown
+       ======================================================================== */
+    .result-banner {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 1rem auto 1.15rem;
+      background: var(--bg-surface);
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.24);
+    }
+
+    .score-ring.passed {
+      border-color: var(--success);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.24);
+    }
+
+    .score-ring.failed {
+      border-color: var(--danger);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.24);
+    }
+
+    .score-main {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-pct {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .pass-tag {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pass-tag.pass {
+      background: var(--success-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .pass-tag.fail {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .breakdown-section {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .topic-score-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .topic-score-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .topic-score-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .review-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .review-card.is-correct {
+      border-left: 4px solid var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-left: 4px solid var(--danger);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+
+    .review-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .review-badge.ok {
+      background: var(--success-soft);
+      color: #6ee7b7;
+    }
+
+    .review-badge.bad {
+      background: var(--danger-soft);
+      color: #fca5a5;
+    }
+
+    .review-question {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-line {
+      padding: 0.48rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(30, 41, 59, 0.75);
+    }
+
+    .review-line.wrong {
+      background: var(--danger-soft);
+      color: #fecaca;
+    }
+
+    .review-line.right {
+      background: var(--success-soft);
+      color: #a7f3d0;
+    }
+
+    .review-note {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+    }
+
+    /* ========================================================================
+       Modal Dialog
+       ======================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .modal-heading {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.45rem;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.3rem;
+      }
+      .question-heading {
+        font-size: 1.03rem;
+      }
+      .option-card {
+        padding: 0.82rem 0.92rem;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Computer Fundamentals &amp; Hardware Quiz</div>
+          <div class="brand-subtitle">25 Multiple-Choice Questions &bull; 20-Minute Time Limit</div>
+        </div>
+      </div>
+
+      <div id="timerDisplay" class="timer-pill" role="timer" aria-live="polite">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerValue">20:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <!-- Start Screen -->
+    <section id="startScreen" class="start-container">
+      <div class="card">
+        <span class="pill">Course Assessment &bull; 20:00 Timer</span>
+        <h1 class="start-title">Computer Fundamentals &amp; Hardware Quiz</h1>
+        <p class="start-desc">
+          Test your knowledge across 25 multiple-choice questions built strictly from your presentation materials on GPUs, HDD vs. SSD storage, Operating Systems, and Computer Fundamentals &amp; Parts. You have 20 minutes (1,200 seconds) before automatic submission.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label">Total Questions</div>
+            <div class="stat-value">25 MCQs</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Limit</div>
+            <div class="stat-value">20:00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Pass Threshold</div>
+            <div class="stat-value">60% (15 / 25)</div>
+          </div>
+        </div>
+
+        <div class="syllabus-box">
+          <h3>Covered Presentation Topics</h3>
+          <div class="topic-chips">
+            <span class="topic-chip">1. Graphic Card (GPU)</span>
+            <span class="topic-chip">2. HDD vs. SSD</span>
+            <span class="topic-chip">3. Operating System (OS)</span>
+            <span class="topic-chip">4. Computer Fundamentals &amp; Parts</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="candidateInput">Candidate Name (Optional)</label>
+          <input
+            type="text"
+            id="candidateInput"
+            class="text-control"
+            placeholder="Enter your name for the results summary"
+            maxlength="60"
+          />
+        </div>
+
+        <button id="beginBtn" type="button" class="btn btn-primary" style="width: 100%; font-size: 1rem;">
+          Start 20-Minute Quiz
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-grid">
+        <div class="card">
+          <div class="progress-meta">
+            <span>Question <strong id="qIndexText">1</strong> of <strong>25</strong></span>
+            <span id="qTopicBadge" class="pill">1. Graphic Card (GPU)</span>
+          </div>
+
+          <div class="progress-bar-bg">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+
+          <h2 id="questionPrompt" class="question-heading">Loading question...</h2>
+
+          <div id="choicesList" class="options-stack" role="radiogroup"></div>
+
+          <div class="quiz-footer">
+            <button id="prevQuestionBtn" type="button" class="btn btn-secondary">
+              &larr; Previous
+            </button>
+
+            <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+              <button id="nextQuestionBtn" type="button" class="btn btn-primary">
+                Next &rarr;
+              </button>
+              <button id="finishBtnMain" type="button" class="btn btn-success">
+                Submit Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card palette-panel">
+          <div class="palette-title">Question Palette (1–25)</div>
+          <div class="palette-summary">
+            Answered: <strong id="answeredCounter">0</strong> / 25
+          </div>
+
+          <div id="questionPalette" class="palette-grid"></div>
+
+          <div class="palette-legend">
+            <div class="legend-row">
+              <span class="legend-box" style="background: var(--primary);"></span>
+              <span>Current Question</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-box" style="background: var(--success);"></span>
+              <span>Answered</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-box" style="background: var(--bg-surface); border: 1px solid var(--border-default);"></span>
+              <span>Unanswered</span>
+            </div>
+          </div>
+
+          <button id="finishBtnSide" type="button" class="btn btn-success" style="width: 100%;">
+            Finish &amp; Submit
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="resultsScreen" class="hidden">
+      <div class="card" style="margin-bottom: 1.65rem;">
+        <div class="result-banner">
+          <span class="pill" id="resultCandidateLabel">Candidate: Student</span>
+          <div id="scoreRing" class="score-ring">
+            <div id="scoreRatio" class="score-main">0 / 25</div>
+            <div id="scorePercentage" class="score-pct">0%</div>
+          </div>
+          <span id="passStatusBadge" class="pass-tag">STATUS</span>
+          <h2 id="resultHeadline" class="start-title" style="margin-top: 0.25rem; font-size: 1.65rem;">
+            Quiz Complete
+          </h2>
+          <p id="resultSummaryText" class="start-desc" style="margin-bottom: 0;"></p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label">Correct Answers</div>
+            <div id="correctStat" class="stat-value" style="color: var(--success);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Incorrect / Unanswered</div>
+            <div id="incorrectStat" class="stat-value" style="color: var(--danger);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Elapsed</div>
+            <div id="elapsedTimeStat" class="stat-value">00:00</div>
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <h3 class="section-title">Topic Breakdown</h3>
+          <div id="topicBreakdownGrid" class="breakdown-grid"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.85rem;">
+          <button id="retakeQuizBtn" type="button" class="btn btn-primary">
+            Retake Quiz &amp; Reset 20:00 Timer
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size: 1.2rem; margin-bottom: 1.15rem;">
+          Full 25-Question Review
+        </h3>
+        <div id="reviewContainer" class="review-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="submitModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-box">
+      <div id="modalHeading" class="modal-heading">Submit Quiz Answers?</div>
+      <div id="modalMessage" class="modal-text">
+        Are you ready to submit your quiz and view your score?
+      </div>
+      <div class="modal-buttons">
+        <button id="cancelModalBtn" type="button" class="btn btn-secondary">Keep Answering</button>
+        <button id="confirmModalBtn" type="button" class="btn btn-success">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      "1. Graphic Card (GPU)",
+      "2. HDD vs. SSD",
+      "3. Operating System (OS)",
+      "4. Computer Fundamentals & Parts"
+    ];
+
+    const QUESTIONS = [
+      // 1. Graphic Card (GPU) — 6 Questions
+      {
+        topic: TOPICS[0],
+        prompt: "What does GPU stand for, and what is its primary responsibility?",
+        options: [
+          "Graphic Processing Unit — computing display and graphics output",
+          "General Power Utility — regulating mains electricity",
+          "Global Program Unit — running office documents only",
+          "Graphics Peripherals Unit — connecting external printers"
+        ],
+        answer: 0,
+        explanation: "GPU stands for Graphic Processing Unit and is responsible for computing display and graphics output."
+      },
+      {
+        topic: TOPICS[0],
+        prompt: "What happens if a computer has no GPU at all?",
+        options: [
+          "The keyboard stops typing letters",
+          "Nothing shows on the monitor",
+          "The hard drive cannot store files",
+          "Audio speakers mute automatically"
+        ],
+        answer: 1,
+        explanation: "Every computer has at least one GPU, and without a GPU nothing shows on the monitor."
+      },
+      {
+        topic: TOPICS[0],
+        prompt: "How does an Integrated Graphic Unit (iGPU) differ from a Dedicated Graphic Unit (Graphic Card)?",
+        options: [
+          "An iGPU is built into the CPU, while a dedicated graphic card uses more power and delivers top graphics performance based on model",
+          "A dedicated graphic card is always built inside the monitor screen",
+          "An iGPU requires external mains power and cannot display basic office visuals",
+          "Dedicated graphic cards are only used for storing backup files"
+        ],
+        answer: 0,
+        explanation: "An iGPU is integrated into the CPU (even in basic office computers), whereas a dedicated graphic card uses more power and delivers top performance depending on the model."
+      },
+      {
+        topic: TOPICS[0],
+        prompt: "Beyond gaming, which software categories rely on GPUs for rendering?",
+        options: [
+          "Spreadsheet and word-processing calculators",
+          "Engineering software (AutoCAD, SolidWorks, Vray) and video editing software",
+          "Antivirus and file-compression utilities",
+          "Web browsers and email clients only"
+        ],
+        answer: 1,
+        explanation: "GPUs are used in gaming as well as rendering in engineering software (AutoCAD, SolidWorks, Vray) and video editing software."
+      },
+      {
+        topic: TOPICS[0],
+        prompt: "Why has GPU rendering become widely favored over older CPU rendering?",
+        options: [
+          "GPU rendering removes the need for an operating system",
+          "GPU rendering saves much more time than older CPU rendering",
+          "CPU rendering cannot process digital images",
+          "GPU rendering eliminates cooling requirements completely"
+        ],
+        answer: 1,
+        explanation: "GPU rendering saves significantly more time compared to older CPU rendering."
+      },
+      {
+        topic: TOPICS[0],
+        prompt: "Which statement accurately reflects GPU usage across computers?",
+        options: [
+          "GPUs are strictly for video game consoles and never found in office PCs",
+          "Only laptops have GPUs; desktop PCs never include them",
+          "Every computer has at least one GPU, including basic office computers with an iGPU",
+          "GPUs replace system memory (RAM) inside every PC"
+        ],
+        answer: 2,
+        explanation: "Every computer has at least one GPU—even basic office computers include an iGPU."
+      },
+
+      // 2. HDD vs. SSD — 6 Questions
+      {
+        topic: TOPICS[1],
+        prompt: "In the presentation pricing comparison, what is the approximate price gap between a 1TB HDD (~60,000) and a 1TB SSD (up to ~200,000)?",
+        options: [
+          "About a 4x difference, which limits adoption for everyone",
+          "About a 10x difference, making HDDs more expensive",
+          "Nearly identical pricing with less than a 5% gap",
+          "SSDs cost roughly half as much as HDDs per terabyte"
+        ],
+        answer: 0,
+        explanation: "A 1TB HDD around 60,000 versus a 1TB SSD up to around 200,000 is roughly a 4x difference, limiting adoption for everyone."
+      },
+      {
+        topic: TOPICS[1],
+        prompt: "What is the typical read/write data transfer rate of a standard HDD?",
+        options: [
+          "30–150 MB/s (under 150 MB per second)",
+          "500–800 MB/s",
+          "1,500–2,000 MB/s",
+          "3,000–3,500 MB/s"
+        ],
+        answer: 0,
+        explanation: "Standard HDD read/write speed is 30–150 MB/s, staying under 150 MB per second."
+      },
+      {
+        topic: TOPICS[1],
+        prompt: "How do SATA SSDs and M.2 NVMe SSDs compare in transfer speed?",
+        options: [
+          "SATA SSDs reach 3,000–3,500 MB/s while NVMe tops out at 50 MB/s",
+          "Lowest SATA SSD models reach up to 500 MB/s, while M.2 NVMe SSDs reach up to 3,000–3,500 MB/s",
+          "Both are capped below 150 MB/s due to cable limits",
+          "M.2 NVMe SSDs take over two minutes to transfer a 20 GB file"
+        ],
+        answer: 1,
+        explanation: "Lowest SATA SSD models reach up to 500 MB/s and M.2 NVMe SSDs reach 3,000–3,500 MB/s (roughly under 10 seconds for a 20 GB file)."
+      },
+      {
+        topic: TOPICS[1],
+        prompt: "Why is an SSD safer against accidental bumps or drops than an HDD?",
+        options: [
+          "An SSD contains heavier steel platters that absorb shocks",
+          "An SSD has no moving parts, whereas an HDD has moving parts and an internal spinning motor",
+          "An SSD automatically backs up files to optical discs on impact",
+          "An HDD has no internal mechanical components"
+        ],
+        answer: 1,
+        explanation: "SSDs have no moving parts and are safer against accidental bumps/drops, while HDDs have moving parts and an internal spinning motor that makes them fragile."
+      },
+      {
+        topic: TOPICS[1],
+        prompt: "Why do HDDs produce spinning sound, higher power draw, and more heat than SSDs?",
+        options: [
+          "HDDs use solid flash memory chips with zero mechanical rotation",
+          "HDDs have moving parts/spinning platters and magnetic storage, while SSDs store data like a flash drive with no moving parts",
+          "SSDs spin platters at higher RPMs than HDDs",
+          "HDDs operate without electrical power"
+        ],
+        answer: 1,
+        explanation: "HDDs rely on moving parts/spinning platters and magnetic storage (causing platter sound, higher power draw, and more heat), whereas SSDs store data like a flash drive with no moving parts."
+      },
+      {
+        topic: TOPICS[1],
+        prompt: "Which advantage does an SSD provide for laptop battery life and noise?",
+        options: [
+          "Louder fan/platter noise and shorter battery life",
+          "Less noise, lower power consumption, longer battery life, and less heat",
+          "Higher power consumption and extra heat generation",
+          "No impact on power consumption or noise"
+        ],
+        answer: 1,
+        explanation: "Because SSDs have no moving parts and store data like a flash drive, they offer less noise, lower power consumption, longer battery life, and less heat."
+      },
+
+      // 3. Operating System (OS) — 4 Questions
+      {
+        topic: TOPICS[2],
+        prompt: "What is the role of an Operating System (OS)?",
+        options: [
+          "A software program that connects and manages hardware with each other and connects/manages hardware and software",
+          "A physical circuit board that supplies emergency AC power",
+          "A printed manual included with computer monitors",
+          "A peripheral device used to scan paper documents"
+        ],
+        answer: 0,
+        explanation: "An OS is a software program that connects and manages hardware with each other and connects and manages hardware and software."
+      },
+      {
+        topic: TOPICS[2],
+        prompt: "Can you use a computer and its software without an Operating System?",
+        options: [
+          "Yes, if a mouse and keyboard are plugged in",
+          "No, you cannot use the computer and software without an OS",
+          "Yes, for any application except text editors",
+          "Only on desktop computers without a monitor"
+        ],
+        answer: 1,
+        explanation: "You cannot use the computer and software without an OS; it is the system that runs and operates the computer."
+      },
+      {
+        topic: TOPICS[2],
+        prompt: "What is the interaction flow shown in the Operating System presentation?",
+        options: [
+          "User <-> Hardware <-> Application <-> Operating System",
+          "Application <-> User <-> Hardware <-> Operating System",
+          "User <-> Application <-> Operating System <-> Hardware",
+          "Operating System <-> User <-> Application <-> Hardware"
+        ],
+        answer: 2,
+        explanation: "The interaction flow is User <-> Application <-> Operating System <-> Hardware."
+      },
+      {
+        topic: TOPICS[2],
+        prompt: "Which list of operating systems matches the presentation?",
+        options: [
+          "Windows (Windows 7, Windows 8, Windows 8.1, Windows 10, and now Windows 11), Mac OS, and Linux OS",
+          "AutoCAD, SolidWorks, Vray, and VLC player",
+          "Monitor, Printer, Speaker, and Scanner",
+          "HDD, SSD, USB Stick, and RAM"
+        ],
+        answer: 0,
+        explanation: "The presentation lists Windows (Windows 7, Windows 8, Windows 8.1, Windows 10, and now Windows 11), Mac OS, and Linux OS."
+      },
+
+      // 4. Computer Fundamentals & Parts — 9 Questions
+      {
+        topic: TOPICS[3],
+        prompt: "Where does the word 'Computer' come from, and what is a computer?",
+        options: [
+          "From 'Compare' — a printed ledger book",
+          "From 'Compute' — an electronic device that stores and controls data",
+          "From 'Compile' — a high-voltage power transformer",
+          "From 'Compact' — a handheld voice recorder"
+        ],
+        answer: 1,
+        explanation: "'Computer' comes from 'Compute', and it is an electronic device that stores and controls data."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "Which group lists common uses of a computer mentioned in the slides?",
+        options: [
+          "Writing letters and reports, sending/receiving emails, looking for information, drawing plans and charts, keeping registers and accounts, storing documents/movies/songs",
+          "Mining coal, welding steel beams, and pumping water",
+          "Printing money, manufacturing batteries, and harvesting crops",
+          "Only playing 3D racing games"
+        ],
+        answer: 0,
+        explanation: "Common uses include writing letters and reports, sending/receiving emails, looking for information, drawing plans and charts, keeping registers and accounts, and storing documents/movies/songs."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "How are user roles described in the presentation across offices, copy shops, programmers, and video editors?",
+        options: [
+          "All users only type emails and never create files or media",
+          "Offices and copy shops (invitations, business cards, books, pamphlets), programmers (websites, games, securing data), and video editors (movies/videos/songs, animations, fictional characters)",
+          "Only programmers use computers; video editors and copy shops use typewriters",
+          "Copy shops only repair power supplies"
+        ],
+        answer: 1,
+        explanation: "The slides highlight government/company offices, copy shops (invitations, business cards, books, pamphlets), programmers (websites, games, securing data), and video editors (movies/videos/songs, animations, fictional characters)."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "What is the difference between Hardware and Software?",
+        options: [
+          "Hardware is tangible physical parts (e.g., Monitor, CPU, Keyboard, Mouse); Software is visible programs that cannot be touched (e.g., Paint, Microsoft Office, VLC player)",
+          "Hardware cannot be touched; Software is made of plastic and metal",
+          "Hardware includes Paint and Microsoft Office; Software includes Monitor and Mouse",
+          "Both Hardware and Software are physical cables"
+        ],
+        answer: 0,
+        explanation: "Hardware refers to tangible physical parts like Monitor, CPU, Keyboard, and Mouse, while Software refers to visible programs that cannot be touched like Paint, Microsoft Office, and VLC player."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "Which set of devices correctly matches Input Devices, Output Devices, and Storage Devices?",
+        options: [
+          "Input: Printer, Speaker; Output: Keyboard, Scanner; Storage: Monitor, Mouse",
+          "Input: Keyboard, Mouse, Scanner; Output: Monitor, Printer, Speaker; Storage: HDD, SSD, USB Stick/Card",
+          "Input: HDD, SSD; Output: USB Stick/Card; Storage: Keyboard, Mouse",
+          "Input: Monitor, UPS; Output: CPU Case; Storage: Web Camera"
+        ],
+        answer: 1,
+        explanation: "Input devices (Keyboard, Mouse, Scanner) send commands/photos/files/folders into the computer; Output devices (Monitor, Printer, Speaker) display/output results; Storage devices (HDD, SSD, USB Stick/Card) store/retain data."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "Which three computer types are listed under Types of Computer?",
+        options: [
+          "Desktop Computer, All In One Computer, and Laptop Computer",
+          "Supercomputer, Mainframe, and Smartwatch",
+          "Server Rack, Netbook, and Mainframe",
+          "Workstation, Smart TV, and Console"
+        ],
+        answer: 0,
+        explanation: "The presentation lists Desktop Computer, All In One Computer, and Laptop Computer."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "What is the role of a UPS (Uninterruptible Power Supply) among computer parts?",
+        options: [
+          "Displaying output images on a screen",
+          "Providing emergency power when mains/input power fails",
+          "Streaming real-time video over the internet",
+          "Rolling on a flat surface to move the pointer"
+        ],
+        answer: 1,
+        explanation: "A UPS (Uninterruptible Power Supply) provides emergency power when mains/input power fails."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "Which description matches the Mouse, Web Camera, and Printer?",
+        options: [
+          "Mouse: input device rolled on a flat surface to point/click/double-click/drag; Web Camera: streams real-time video/image over a network/internet; Printer: output device producing hard copy on paper",
+          "Mouse: produces hard copy on paper; Web Camera: stores files permanently; Printer: moves the screen pointer",
+          "Mouse: streams live video; Web Camera: prints paper; Printer: plays audio",
+          "All three are internal storage drives"
+        ],
+        answer: 0,
+        explanation: "The slides define the Mouse as an input device rolled on a flat surface to point/click/double-click/drag, the Web Camera as streaming real-time video/image over a network/internet, and the Printer as an output device producing hard copy on paper."
+      },
+      {
+        topic: TOPICS[3],
+        prompt: "Which components are listed inside the CPU Case (Computer Case)?",
+        options: [
+          "Motherboard, CPU, Graphic Card, RAM (Random Access Memory), and Storage Device",
+          "Monitor, Keyboard, Mouse, Speaker, and Printer",
+          "UPS, Scanner, Web Camera, and Paper Tray",
+          "Windows 11, Mac OS, and Linux OS"
+        ],
+        answer: 0,
+        explanation: "Inside the CPU Case are the Motherboard, CPU, Graphic Card, RAM (Random Access Memory), and Storage Device."
+      }
+    ];
+
+    const TOTAL_SECONDS = 1200; // 20:00
+    const PASS_THRESHOLD = 15; // 60% of 25
+
+    let currentIdx = 0;
+    let selectedAnswers = new Array(QUESTIONS.length).fill(null);
+    let secondsLeft = TOTAL_SECONDS;
+    let intervalId = null;
+    let candidateName = "Student";
+    let quizCompleted = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultsScreen = document.getElementById("resultsScreen");
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerValue = document.getElementById("timerValue");
+    const candidateInput = document.getElementById("candidateInput");
+
+    const qIndexText = document.getElementById("qIndexText");
+    const qTopicBadge = document.getElementById("qTopicBadge");
+    const progressBarFill = document.getElementById("progressBarFill");
+    const questionPrompt = document.getElementById("questionPrompt");
+    const choicesList = document.getElementById("choicesList");
+
+    const prevQuestionBtn = document.getElementById("prevQuestionBtn");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const finishBtnMain = document.getElementById("finishBtnMain");
+    const finishBtnSide = document.getElementById("finishBtnSide");
+
+    const questionPalette = document.getElementById("questionPalette");
+    const answeredCounter = document.getElementById("answeredCounter");
+
+    const submitModal = document.getElementById("submitModal");
+    const modalMessage = document.getElementById("modalMessage");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+    const confirmModalBtn = document.getElementById("confirmModalBtn");
+
+    function formatClock(totalSecs) {
+      const safeSecs = Math.max(0, totalSecs);
+      const mins = Math.floor(safeSecs / 60);
+      const secs = safeSecs % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function startCountdown() {
+      clearInterval(intervalId);
+      secondsLeft = TOTAL_SECONDS;
+      timerValue.textContent = formatClock(secondsLeft);
+      timerDisplay.classList.add("active");
+      timerDisplay.classList.remove("warning");
+
+      intervalId = setInterval(() => {
+        secondsLeft -= 1;
+        timerValue.textContent = formatClock(secondsLeft);
+
+        if (secondsLeft > 0 && secondsLeft < 180) {
+          timerDisplay.classList.add("warning");
+        }
+
+        if (secondsLeft <= 0) {
+          clearInterval(intervalId);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function renderPalette() {
+      questionPalette.innerHTML = "";
+      let answeredTotal = 0;
+
+      QUESTIONS.forEach((_, idx) => {
+        if (selectedAnswers[idx] !== null) {
+          answeredTotal += 1;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-nav-btn";
+        btn.textContent = idx + 1;
+        btn.setAttribute("aria-label", `Go to question ${idx + 1}`);
+
+        if (idx === currentIdx) {
+          btn.classList.add("current");
+        } else if (selectedAnswers[idx] !== null) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          currentIdx = idx;
+          renderQuestion();
+        });
+
+        questionPalette.appendChild(btn);
+      });
+
+      answeredCounter.textContent = answeredTotal;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const letters = ["A", "B", "C", "D"];
+
+      qIndexText.textContent = currentIdx + 1;
+      qTopicBadge.textContent = q.topic;
+      questionPrompt.textContent = `${currentIdx + 1}. ${q.prompt}`;
+      progressBarFill.style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      choicesList.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const optionBtn = document.createElement("button");
+        optionBtn.type = "button";
+        optionBtn.className = "option-card";
+        if (selectedAnswers[currentIdx] === optIdx) {
+          optionBtn.classList.add("selected");
+        }
+
+        optionBtn.innerHTML = `
+          <span class="option-key">${letters[optIdx]}</span>
+          <span>${optText}</span>
+        `;
+
+        optionBtn.addEventListener("click", () => {
+          selectedAnswers[currentIdx] = optIdx;
+          renderQuestion();
+        });
+
+        choicesList.appendChild(optionBtn);
+      });
+
+      prevQuestionBtn.disabled = currentIdx === 0;
+      nextQuestionBtn.style.display = currentIdx === QUESTIONS.length - 1 ? "none" : "inline-flex";
+
+      renderPalette();
+    }
+
+    function beginQuiz() {
+      candidateName = candidateInput.value.trim() || "Student";
+      currentIdx = 0;
+      selectedAnswers = new Array(QUESTIONS.length).fill(null);
+      quizCompleted = false;
+
+      startScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      startCountdown();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function requestSubmit() {
+      const unansweredCount = selectedAnswers.filter((ans) => ans === null).length;
+      if (unansweredCount > 0) {
+        modalMessage.textContent = `You have ${unansweredCount} unanswered question(s). Submit your quiz anyway?`;
+      } else {
+        modalMessage.textContent = "All 25 questions are answered. Submit your quiz for grading?";
+      }
+      submitModal.classList.add("open");
+    }
+
+    function submitQuiz(timedOut = false) {
+      if (quizCompleted) return;
+      quizCompleted = true;
+      clearInterval(intervalId);
+      submitModal.classList.remove("open");
+      timerDisplay.classList.remove("active", "warning");
+
+      const elapsedSeconds = TOTAL_SECONDS - Math.max(0, secondsLeft);
+      let correctTotal = 0;
+
+      const topicStats = {};
+      TOPICS.forEach((topicName) => {
+        topicStats[topicName] = { correct: 0, total: 0 };
+      });
+
+      QUESTIONS.forEach((q, idx) => {
+        topicStats[q.topic].total += 1;
+        if (selectedAnswers[idx] === q.answer) {
+          correctTotal += 1;
+          topicStats[q.topic].correct += 1;
+        }
+      });
+
+      const incorrectTotal = QUESTIONS.length - correctTotal;
+      const percentage = Math.round((correctTotal / QUESTIONS.length) * 100);
+      const passed = correctTotal >= PASS_THRESHOLD;
+
+      document.getElementById("resultCandidateLabel").textContent = `Candidate: ${candidateName}`;
+      document.getElementById("scoreRatio").textContent = `${correctTotal} / ${QUESTIONS.length}`;
+      document.getElementById("scorePercentage").textContent = `${percentage}%`;
+      document.getElementById("correctStat").textContent = correctTotal;
+      document.getElementById("incorrectStat").textContent = incorrectTotal;
+      document.getElementById("elapsedTimeStat").textContent = formatClock(elapsedSeconds);
+
+      const scoreRing = document.getElementById("scoreRing");
+      scoreRing.classList.remove("passed", "failed");
+      scoreRing.classList.add(passed ? "passed" : "failed");
+
+      const passBadge = document.getElementById("passStatusBadge");
+      passBadge.textContent = passed ? "PASSED" : "NEEDS PRACTICE";
+      passBadge.className = `pass-tag ${passed ? "pass" : "fail"}`;
+
+      const headline = document.getElementById("resultHeadline");
+      const summaryText = document.getElementById("resultSummaryText");
+
+      if (passed) {
+        headline.textContent = timedOut ? "Time Expired — Quiz Submitted" : "Great Job! You Passed";
+        summaryText.textContent = `You scored ${correctTotal} out of 25 (${percentage}%). Review each question below to reinforce the key slide points.`;
+      } else {
+        headline.textContent = timedOut ? "Time Expired — Quiz Submitted" : "Keep Studying & Try Again";
+        summaryText.textContent = `You scored ${correctTotal} out of 25 (${percentage}%), below the 60% (15/25) pass mark. Check the explanations below and retake the quiz.`;
+      }
+
+      const breakdownGrid = document.getElementById("topicBreakdownGrid");
+      breakdownGrid.innerHTML = "";
+      TOPICS.forEach((topicName) => {
+        const stat = topicStats[topicName];
+        const topicPct = Math.round((stat.correct / stat.total) * 100);
+        const card = document.createElement("div");
+        card.className = "topic-score-card";
+        card.innerHTML = `
+          <div class="topic-score-name">${topicName}</div>
+          <div class="topic-score-val">${stat.correct} / ${stat.total} (${topicPct}%)</div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+
+      const reviewContainer = document.getElementById("reviewContainer");
+      const letters = ["A", "B", "C", "D"];
+      reviewContainer.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = selectedAnswers[idx];
+        const isCorrect = chosen === q.answer;
+
+        const chosenText =
+          chosen !== null ? `${letters[chosen]}. ${q.options[chosen]}` : "Unanswered";
+        const correctText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+        const card = document.createElement("div");
+        card.className = `review-card ${isCorrect ? "is-correct" : "is-wrong"}`;
+        card.innerHTML = `
+          <div class="review-top">
+            <span class="pill">${q.topic}</span>
+            <span class="review-badge ${isCorrect ? "ok" : "bad"}">
+              ${isCorrect ? "Correct" : "Incorrect"}
+            </span>
+          </div>
+          <div class="review-question">${idx + 1}. ${q.prompt}</div>
+          <div class="review-answers">
+            <div class="review-line ${isCorrect ? "right" : "wrong"}">
+              <strong>Your Answer:</strong> ${chosenText}
+            </div>
+            ${
+              !isCorrect
+                ? `<div class="review-line right"><strong>Correct Answer:</strong> ${correctText}</div>`
+                : ""
+            }
+          </div>
+          <div class="review-note">
+            <strong>Slide Explanation:</strong> ${q.explanation}
+          </div>
+        `;
+        reviewContainer.appendChild(card);
+      });
+
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("beginBtn").addEventListener("click", beginQuiz);
+
+    prevQuestionBtn.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextQuestionBtn.addEventListener("click", () => {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+      }
+    });
+
+    finishBtnMain.addEventListener("click", requestSubmit);
+    finishBtnSide.addEventListener("click", requestSubmit);
+
+    cancelModalBtn.addEventListener("click", () => {
+      submitModal.classList.remove("open");
+    });
+
+    confirmModalBtn.addEventListener("click", () => {
+      submitQuiz(false);
+    });
+
+    document.getElementById("retakeQuizBtn").addEventListener("click", () => {
+      clearInterval(intervalId);
+      timerDisplay.classList.remove("active", "warning");
+      timerValue.textContent = formatClock(TOTAL_SECONDS);
+      resultsScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
